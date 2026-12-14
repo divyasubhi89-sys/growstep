@@ -1,0 +1,14 @@
+.stats { background: white; border-radius: 14px; padding: 16px; font-size: 20px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { background: white; color: var(--ink); border-color: white; padding: 24px 8px; }
+#home { padding-bottom: 96px; }
+
+nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: white; }
+nav.show { display: flex; }
+nav button {
+  flex: 1; min-width: 0; padding: 12px 2px;
+  background: white; color: var(--ink);
+  border: 0; border-radius: 0; font-size: 12px;
+}
+ nav button.current { background: var(--mint); color: var(--green); font-weight: bold; }
+#rather button { margin: 4px; }
