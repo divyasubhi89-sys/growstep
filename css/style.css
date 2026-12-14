@@ -1,0 +1,45 @@
+:root {
+  --green: #2f6b4f;
+  --mint: #e8f5ec;
+  --lavender: #e9e4f7;
+  --ink: #1f2d27;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(var(--mint), var(--lavender));
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+/* Screens are hidden unless they have the "active" class */
+.screen { display: none; }
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.sprout { font-size: 96px; }
+h1, h2 { color: var(--green); }
+p { line-height: 1.6; }
+
+button {
+  padding: 16px;
+  border: 2px solid var(--green);
+  border-radius: 14px;
+  background: var(--green);
+  color: white;
+  font-size: 18px;
+}
+
+.choice { background: white; color: var(--green); }
