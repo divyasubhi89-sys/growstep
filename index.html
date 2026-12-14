@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrowStep</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <section id="splash" class="screen active">
+    <div class="sprout">🌱</div>
+    <h1>GrowStep</h1>
+  </section>
+
+  <section id="welcome" class="screen">
+    <div class="sprout">🌱</div>
+    <h1 data-text="welcomeTitle"></h1>
+    <p data-text="welcomeInfo"></p>
+    <button data-go="language" data-text="next"></button>
+  </section>
+
+  <section id="language" class="screen">
+    <h2 data-text="chooseLanguage"></h2>
+    <button class="choice" data-lang="en">English</button>
+    <button class="choice" data-lang="ta">தமிழ்</button>
+    <button class="choice" data-lang="hi">हिन्दी</button>
+  </section>
+
+  <section id="home" class="screen">
+    <h2 data-text="hello"></h2>
+    <div class="stats">🌿 <span data-text="level"></span> 1 · 0 <span data-text="xp"></span></div>
+    <div class="grid">
+      <button class="card" data-go="learn">📚 <span data-text="learn"></span></button>
+      <button class="card" data-go="journey">🧭 <span data-text="journey"></span></button>
+      <button class="card" data-go="fun">🎲 <span data-text="fun"></span></button>
+      <button class="card" data-go="pet">🪴 <span data-text="pet"></span></button>
+    </div>
+    <button data-go="language" data-text="change"></button>
+  </section>
+
+  <section id="learn" class="screen"></section>
+  <section id="journey" class="screen"></section>
+  <section id="fun" class="screen"></section>
+  <section id="pet" class="screen"></section>
+
+  <nav>
+    <button data-go="home" data-text="home"></button>
+    <button data-go="learn" data-text="learn"></button>
+    <button data-go="journey" data-text="journey"></button>
+    <button data-go="fun" data-text="fun"></button>
+    <button data-go="pet" data-text="pet"></button>
+  </nav>
+
+  <script src="js/lang.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/journey.js"></script>
+  <script src="js/pet.js"></script>
+  <script src="js/learn.js"></script>
+  <script src="js/fun.js"></script>
+</body>
+</html>
