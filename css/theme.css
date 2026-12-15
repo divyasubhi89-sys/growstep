@@ -1,0 +1,133 @@
+/* GrowStep garden theme. Loads after the other CSS files, so it overrides them. */
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&display=swap");
+
+:root {
+  --cream: #fff8ec;
+  --green: #2f6b4f;
+  --leaf: #4e9a74;
+  --ink: #26352d;
+}
+
+body {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, #d8f0df 0, transparent 38%),
+    radial-gradient(circle at 92% 22%, #e6e0fb 0, transparent 34%),
+    radial-gradient(circle at 20% 95%, #ffe6d6 0, transparent 40%),
+    var(--cream);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+h1 { font-size: 42px; font-weight: 800; }
+h2 { font-size: 28px; font-weight: 800; }
+
+/* Pages slide in softly */
+.screen.active { animation: rise 0.45s ease both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The sprout floats gently */
+.sprout { animation: float 3s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(47, 107, 79, 0.25)); }
+@keyframes float {
+  50% { transform: translateY(-8px) rotate(-3deg); }
+}
+
+/* Chunky buttons */
+button {
+  font-family: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 18px;
+  background: var(--green);
+  color: white;
+  box-shadow: 0 5px 0 #1f4a37;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+button:active { transform: translateY(4px); box-shadow: 0 1px 0 #1f4a37; }
+.choice { background: white; color: var(--green); box-shadow: 0 5px 0 #cfe5d6; border: 2px solid #cfe5d6; }
+.choice:active { box-shadow: 0 1px 0 #cfe5d6; }
+button:disabled { opacity: 0.6; box-shadow: none; }
+
+/* Home: level bar */
+#home .stats {
+  background: linear-gradient(135deg, #2f6b4f, #4e9a74);
+  color: white;
+  box-shadow: 0 6px 0 #1f4a37;
+}
+
+/* Other boxes: soft white cards */
+.stats {
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 6px 18px rgba(47, 107, 79, 0.12);
+  font-weight: 600;
+}
+
+/* Feature cards: big emoji, small label, a colour each */
+.card {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 38px !important;
+  line-height: 1.1;
+  padding: 16px 6px !important;
+  border: 0 !important;
+  color: var(--ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+}
+.card span { font-size: 15px; font-weight: 600; }
+.card:active { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12); }
+.grid .card:nth-child(6n+1) { background: #ffe0cf; }
+.grid .card:nth-child(6n+2) { background: #d6f0dd; }
+.grid .card:nth-child(6n+3) { background: #e4dcfb; }
+.grid .card:nth-child(6n+4) { background: #d3e9fa; }
+.grid .card:nth-child(6n+5) { background: #fff0b3; }
+.grid .card:nth-child(6n+6) { background: #ffd9e4; }
+/* Cards outside the Home grid (Journey tasks) */
+#journey .card { flex-direction: row; justify-content: center; font-size: 18px !important; background: white; }
+
+/* Floating bottom bar */
+nav {
+  left: 12px; right: 12px; bottom: 12px;
+  border-radius: 26px;
+  padding: 6px;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(47, 107, 79, 0.25);
+}
+nav button {
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  font-size: 13px;
+}
+nav button:active { transform: scale(0.94); box-shadow: none; }
+nav button.current { background: var(--green); color: white; }
+
+/* Forms */
+input, select, textarea {
+  font-family: inherit;
+  border-radius: 16px !important;
+  border: 2px solid #cfe5d6 !important;
+  background: white;
+}
+input:focus, select:focus, textarea:focus { outline: 3px solid #b9dfc8; }
+
+/* Progress bars */
+progress { appearance: none; -webkit-appearance: none; border: 0; border-radius: 12px; background: #e3efe7; overflow: hidden; }
+progress::-webkit-progress-bar { background: #e3efe7; border-radius: 12px; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, #4e9a74, #8bd3a8); border-radius: 12px; }
+progress::-moz-progress-bar { background: #4e9a74; border-radius: 12px; }
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .screen.active, .sprout { animation: none; }
+  button { transition: none; }
+  }
