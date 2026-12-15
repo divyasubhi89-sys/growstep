@@ -21,7 +21,7 @@ Object.assign(TEXT.hi, {
 });
 
 // XP given by each activity
-const POINTS = { learn: 20, walk: 20, water: 20, create: 20, "lesson-html": 40, riddle: 10, rather: 10 };
+const POINTS = { learn: 20, walk: 20, water: 20, create: 20, "lesson-html": 40, "lesson-css": 40, riddle: 10, rather: 10 };
 
 // Count what was done in the last 7 days, including today
 function weekSummary() {
@@ -38,7 +38,7 @@ function weekSummary() {
     if (ids.length) sum.activeDays++;
     ids.forEach(function (id) {
       sum.weekXp += POINTS[id];
-      if (id === "lesson-html") sum.lessons++;
+      if (id.startsWith("lesson-")) sum.lessons++;
       else if (id === "riddle" || id === "rather") sum.games++;
       else sum.habits++;
       if (id === "walk") sum.walks++;
