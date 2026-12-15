@@ -23,3 +23,5 @@ jobs:
             fi
           done
           exit $failed
+      - name: Run tests
+        run: node --test
