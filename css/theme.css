@@ -182,4 +182,4 @@ progress::-moz-progress-bar { background: #0e6ba8; border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) {
   .screen.active, .sprout { animation: none; }
   button { transition: none; }
-}
+  }
