@@ -34,10 +34,10 @@ onAuthStateChanged(auth, async (user) => {
       // A different person was using this phone: don't mix their XP
       progress = cloud;
     } else {
-      progress = {
-        xp: Math.max(progress.xp, cloud.xp),
-        done: [...new Set([...progress.done, ...cloud.done])]
-      };
+  const done = [...new Set([...progress.done, ...cloud.done])];
+  // Add up the XP for every activity in the combined list
+  const total = done.reduce((sum, key) => sum + (POINTS[key.split(":")[1]] || 0), 0);
+  progress = { xp: Math.max(progress.xp, cloud.xp, total), done };
     }
 
     localStorage.setItem("growstep-owner", user.uid);
