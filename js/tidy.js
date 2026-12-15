@@ -1,7 +1,7 @@
 // Turn the extra Home buttons into cards, like the first four
 const home = document.getElementById("home");
 const grid = home.querySelector(".grid");
-const icons = { report: "📊", future: "💌", health: "💧", account: "👤" };
+const icons = { report: "📊", future: "💌", health: "💧", money: "💰", account: "👤" };
 
 Object.keys(icons).forEach(function (name) {
   const button = home.querySelector('button[data-text="' + name + '"]');
