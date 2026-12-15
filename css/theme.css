@@ -125,6 +125,7 @@ button:disabled { opacity: 0.6; box-shadow: none; }
 .grid .card:nth-child(6n+6) { --tint: #ffe0f0; }
 
 #journey .card { flex-direction: row; justify-content: center; font-size: 19px !important; background: #fff; }
+#journey .card span { white-space: nowrap; font-size: 16px; }
 
 /* Floating white bar with an emoji above each word */
 nav {
