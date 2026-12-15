@@ -1,5 +1,5 @@
 # 🌱 GrowStep
-
+[![Check code](https://github.com/divyasubhi89-sys/growstep/actions/workflows/check.yml/badge.svg)](https://github.com/divyasubhi89-sys/growstep/actions)
 A web app to learn, stay healthy and have fun, one small step every day.
 
 **Live app:** https://divyasubhi89-sys.github.io/growstep/
