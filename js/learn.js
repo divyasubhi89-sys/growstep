@@ -64,3 +64,56 @@ function showLearn() {
 }
 
 showLearn();
+// Lesson 2: CSS
+Object.assign(TEXT.en, {
+  cTitle: "What is CSS?",
+  cLesson: "CSS styles a web page. It sets colours, sizes and spacing. color changes the text colour and font-size changes the text size.",
+  cq1: "What does CSS control?", cq2: "Which property changes text colour?", cq3: "Which property changes text size?",
+  cA: "How the page looks", cB: "Internet speed"
+});
+Object.assign(TEXT.ta, {
+  cTitle: "CSS என்றால் என்ன?",
+  cLesson: "CSS ஒரு இணையப் பக்கத்தை அழகுபடுத்துகிறது. அது நிறங்கள், அளவுகள், இடைவெளிகளை அமைக்கிறது. color எழுத்தின் நிறத்தையும், font-size எழுத்தின் அளவையும் மாற்றும்.",
+  cq1: "CSS எதைக் கட்டுப்படுத்துகிறது?", cq2: "எழுத்தின் நிறத்தை மாற்றும் property எது?", cq3: "எழுத்தின் அளவை மாற்றும் property எது?",
+  cA: "பக்கத்தின் தோற்றம்", cB: "இணைய வேகம்"
+});
+Object.assign(TEXT.hi, {
+  cTitle: "CSS क्या है?",
+  cLesson: "CSS वेब पेज को सजाता है। यह रंग, आकार और दूरी तय करता है। color से अक्षरों का रंग और font-size से अक्षरों का आकार बदलता है।",
+  cq1: "CSS क्या नियंत्रित करता है?", cq2: "अक्षरों का रंग कौन-सी property बदलती है?", cq3: "अक्षरों का आकार कौन-सी property बदलती है?",
+  cA: "पेज कैसा दिखता है", cB: "इंटरनेट की गति"
+});
+
+const CSS_QUIZ = [
+  { q: "cq1", options: ["cB", "cA"], right: 1 },
+  { q: "cq2", options: ["color", "font-size"], right: 0 },
+  { q: "cq3", options: ["color", "font-size"], right: 1 }
+];
+
+function showCssLesson() {
+  const box = document.createElement("div");
+  box.style.cssText = "display:flex;flex-direction:column;gap:16px";
+  let html = '<h2 data-text="cTitle"></h2><p data-text="cLesson"></p>';
+  CSS_QUIZ.forEach(function (item) {
+    html += '<p><b data-text="' + item.q + '"></b></p>';
+    item.options.forEach(function (option, j) {
+      const label = TEXT.en[option] ? '<span data-text="' + option + '"></span>' : option;
+      html += '<label><input type="radio" name="' + item.q + '" value="' + j + '"> ' + label + "</label>";
+    });
+  });
+  box.innerHTML = html + '<button id="cssCheck" data-text="check"></button><p id="cssResult"></p>';
+  document.getElementById("learn").appendChild(box);
+
+  document.getElementById("cssCheck").addEventListener("click", function () {
+    const passed = CSS_QUIZ.every(function (item) {
+      const chosen = box.querySelector('input[name="' + item.q + '"]:checked');
+      return chosen && Number(chosen.value) === item.right;
+    });
+    document.getElementById("cssResult").dataset.text = passed ? "pass" : "retry";
+    if (passed && completeActivity("lesson-css", 40)) showJourney();
+    setLanguage(document.documentElement.lang);
+  });
+  setLanguage(document.documentElement.lang);
+}
+
+showCssLesson();
