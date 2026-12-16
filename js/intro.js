@@ -88,3 +88,7 @@ const continueButton = introWelcome.querySelector("button");
 });
 
 setLanguage(document.documentElement.lang);
+// Open the link with ?welcome=1 to preview the Welcome screen. Nothing is deleted.
+if (location.search.includes("welcome=1")) {
+  setTimeout(function () { showScreen("welcome"); }, 2100);
+}
