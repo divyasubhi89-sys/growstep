@@ -17,7 +17,7 @@ function fakeElement() {
 function loadApp(files, savedStorage = {}) {
   const store = { ...savedStorage };
   const elements = {};
-  const documentElement = { lang: "en" };
+  const documentElement = { lang: "en", dataset: {} };
   const context = {
     console,
     localStorage: {
@@ -31,7 +31,8 @@ function loadApp(files, savedStorage = {}) {
       querySelector: () => fakeElement(),
       querySelectorAll: () => [],
       getElementById: (id) => (elements[id] = elements[id] || fakeElement()),
-      createElement: () => fakeElement()
+      createElement: () => fakeElement(),
+      addEventListener() {}
     },
     setTimeout: () => 0
   };
