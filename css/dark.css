@@ -1,0 +1,51 @@
+/* Dark mode. Turned on by js/darkmode.js, which sets data-theme="dark" on the page. */
+:root[data-theme="dark"] {
+  --deep: #efeaff;
+  --soft: #4b3f8c;
+  color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+  background-color: #14112b;
+  background-image:
+    radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.10) 0 26px, transparent 27px),
+    radial-gradient(circle at 78% 14%, rgba(255, 255, 255, 0.06) 0 12px, transparent 13px),
+    radial-gradient(circle at 10% 38%, rgba(255, 255, 255, 0.07) 0 20px, transparent 21px),
+    radial-gradient(circle at 92% 70%, rgba(255, 255, 255, 0.07) 0 16px, transparent 17px),
+    linear-gradient(180deg, #14112b 0%, #1d1740 55%, #2a1740 100%);
+}
+
+[data-theme="dark"] .stats { background: #241d4d; color: var(--deep); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+[data-theme="dark"] #home .stats { background: linear-gradient(135deg, #6247d8, #d4559a); color: #fff; }
+[data-theme="dark"] .choice { background: #241d4d; color: var(--deep); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3); }
+[data-theme="dark"] nav { background: #1d1740; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+[data-theme="dark"] nav button { color: var(--deep); }
+[data-theme="dark"] nav button.current { background: var(--sea); color: #fff; }
+
+[data-theme="dark"] .card {
+  background:
+    radial-gradient(circle at 50% 38px, rgba(255, 255, 255, 0.16) 0 30px, transparent 31px),
+    var(--tint);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+[data-theme="dark"] .grid .card:nth-child(6n+1) { --tint: #2b2266; }
+[data-theme="dark"] .grid .card:nth-child(6n+2) { --tint: #1f3560; }
+[data-theme="dark"] .grid .card:nth-child(6n+3) { --tint: #4a2150; }
+[data-theme="dark"] .grid .card:nth-child(6n+4) { --tint: #233a6e; }
+[data-theme="dark"] .grid .card:nth-child(6n+5) { --tint: #3a2466; }
+[data-theme="dark"] .grid .card:nth-child(6n+6) { --tint: #4a2055; }
+[data-theme="dark"] #journey .card { background: #241d4d; }
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: #1a1536 !important;
+  color: var(--deep);
+  border-color: #4b3f8c !important;
+}
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] textarea:focus { outline-color: #ff6fb0; }
+
+[data-theme="dark"] progress,
+[data-theme="dark"] progress::-webkit-progress-bar { background: #2d2560; }
