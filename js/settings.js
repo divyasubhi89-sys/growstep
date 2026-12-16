@@ -105,7 +105,7 @@ function confirmTwice(button, normal, action) {
 }
 
 function clearPhone() {
-  "growstep-progress", "growstep-owner", "growstep-health", "growstep-money"]
+  ["growstep-progress", "growstep-owner", "growstep-health", "growstep-money"]
     .forEach((key) => localStorage.removeItem(key));
   location.reload();
 }
