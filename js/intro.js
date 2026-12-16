@@ -43,6 +43,9 @@ introStyle.textContent = `
   @keyframes rise { to { transform: translateY(-115vh); opacity: 0.3; } }
   .feature {
     display: flex; align-items: center; gap: 14px; text-align: left;
+    background: #fff; color: #3a2a78; font-weight: 500;
+    padding: 20px; border-radius: 28px;
+    box-shadow: 0 10px 26px rgba(122, 90, 248, 0.14);
     animation: pop 0.5s ease both;
   }
   .feature b { font-size: 34px; }
@@ -77,7 +80,7 @@ const introWelcome = document.getElementById("welcome");
 const continueButton = introWelcome.querySelector("button");
 [["📚", "introOne"], ["💧", "introTwo"], ["🪴", "introThree"]].forEach(function (item, index) {
   const card = document.createElement("div");
-  card.className = "stats feature";
+  card.className = "feature";
   card.style.animationDelay = 0.2 + index * 0.25 + "s";
   const icon = document.createElement("b");
   icon.textContent = item[0];
@@ -88,6 +91,7 @@ const continueButton = introWelcome.querySelector("button");
 });
 
 setLanguage(document.documentElement.lang);
+
 // Open the link with ?welcome=1 to preview the Welcome screen. Nothing is deleted.
 if (location.search.includes("welcome=1")) {
   setTimeout(function () { showScreen("welcome"); }, 2100);
