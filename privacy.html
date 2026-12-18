@@ -1,19 +1,84 @@
-// Adds a "Privacy policy" link to the login page and the Settings page.
-Object.assign(TEXT.en, { policyLink: "Privacy policy" });
-Object.assign(TEXT.ta, { policyLink: "தனியுரிமைக் கொள்கை" });
-Object.assign(TEXT.hi, { policyLink: "गोपनीयता नीति" });
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrowStep Privacy Policy</title>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.65; color: #26233f; background: #f6f2ff; margin: 0; padding: 24px 18px 60px; }
+    main { max-width: 720px; margin: 0 auto; background: #fff; padding: 24px 22px; border-radius: 22px; box-shadow: 0 8px 24px rgba(122, 90, 248, 0.12); }
+    h1 { font-size: 28px; color: #4b2fb8; margin-top: 0; }
+    h2 { font-size: 20px; color: #4b2fb8; margin-top: 30px; }
+    a { color: #6a45e8; }
+    .fill { background: #fff2a8; padding: 0 4px; border-radius: 4px; }
+    .note { background: #f0eaff; padding: 12px 14px; border-radius: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>GrowStep Privacy Policy</h1>
+  <p>Last updated: 18 December 2026</p>
 
-["login", "settings"].forEach(function (id) {
-  const page = document.getElementById(id);
-  if (!page) return;
-  const link = document.createElement("a");
-  link.href = "privacy.html";
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.dataset.text = "policyLink";
-  link.style.cssText = "color:#6a45e8;font-weight:600;text-decoration:underline;text-align:center";
-  const before = page.querySelector("#stHome"); // on Settings, put it above the Home button
-  if (before) page.insertBefore(link, before);
-  else page.appendChild(link);
-});
-setLanguage(document.documentElement.lang);
+  <p>GrowStep is a free personal growth app. It helps you learn, build healthy habits, play games and track your money. This page explains what information the app uses and what you can do about it.</p>
+
+  <h2>Who we are</h2>
+  <p>GrowStep is made by <span class="fill">[YOUR NAME]</span>. Contact: <span class="fill">[YOUR EMAIL]</span></p>
+
+  <h2>Who can use GrowStep</h2>
+  <p>GrowStep is meant for people aged <b>18 and over</b>. If you are under 18, please do not create an account.</p>
+
+  <h2>What we collect</h2>
+  <p><b>In your account (saved online, only if you sign up):</b></p>
+  <ul>
+    <li>Your email address and password. The password is handled by Google Firebase Authentication. We cannot see it.</li>
+    <li>Your XP and the list of activities you completed, with their dates.</li>
+    <li>The Future Self messages you write, and the date they open.</li>
+  </ul>
+  <p><b>Only on your phone (never sent to us):</b></p>
+  <ul>
+    <li>Your chosen language.</li>
+    <li>Health records you enter: water glasses and weight.</li>
+    <li>Money records you enter: income, spending, budget and savings goals.</li>
+    <li>GrowPet care records.</li>
+    <li>Copies of the app's files, so it can open offline.</li>
+  </ul>
+  <p><b>What we do not collect:</b> bank or card details, your location, contacts, photos, microphone or advertising IDs. GrowStep has no ads and no analytics, and we never sell your data.</p>
+
+  <h2>Why we use it</h2>
+  <p>We use this information only to run the features you see: logging you in, saving your progress, showing your weekly report and opening your Future Self messages on the date you chose.</p>
+
+  <h2>Other companies that handle data</h2>
+  <ul>
+    <li><b>Google Firebase</b> (login and database) stores your account data on Google's servers. <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a></li>
+    <li><b>GitHub Pages</b> hosts the app. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></li>
+    <li><b>Google Fonts</b> supplies the app's text styles. <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
+  </ul>
+  <p>These services may receive technical details such as your IP address when your phone connects to them.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep your account data until you delete your account. Data stored only on your phone stays there until you delete it or clear the app's data.</p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li><b>Delete data on this phone:</b> open Settings in the app and tap "Delete data on this phone".</li>
+    <li><b>Delete your account and online data:</b> open Settings, enter your password and tap "Delete my account and data". This removes your login, saved XP and all Future Self messages. It cannot be undone.</li>
+    <li><b>Cannot open the app?</b> Email <span class="fill">[YOUR EMAIL]</span> from the address you signed up with, with the subject "Delete my GrowStep account".</li>
+    <li><b>Backup:</b> Settings has a button to download your data as a file. The file is not encrypted and contains your private records, so keep it safe.</li>
+  </ul>
+
+  <h2>Security</h2>
+  <p>Your connection is protected with HTTPS, and the database rules allow each logged-in person to read only their own records. Future Self messages are stored online without extra end-to-end encryption, so please do not write passwords or secrets in them. No system is perfectly secure.</p>
+
+  <h2>Health information</h2>
+  <p class="note">GrowStep's health tools, including the BMI calculator, give general information only. They are not medical advice and do not diagnose or treat any condition. Please ask a doctor if you have health questions.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If we change this policy, we will update the date at the top of this page.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or requests: <span class="fill">[YOUR EMAIL]</span></p>
+
+  <p><a href="./">Back to GrowStep</a></p>
+</main>
+</body>
+</html>
