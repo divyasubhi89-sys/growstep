@@ -41,7 +41,7 @@
       background: #fff; color: #3a2a78; padding: 14px 20px; border-radius: 22px; max-width: 88%;
       text-align: center; font-weight: 700; box-shadow: 0 12px 30px rgba(122, 90, 248, 0.35);
     }`;
-  document.head.appendChild(style);
+  (document.head || document.body).appendChild(style);
 
   function celebrate(lines) {
     const toast = document.createElement("div");
